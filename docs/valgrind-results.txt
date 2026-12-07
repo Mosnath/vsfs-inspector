@@ -1,0 +1,22 @@
+valgrind --leak-check=full --show-leak-kinds=all --error-exitcode=1 \
+	./statimg test_imgs/clean.img
+==744== Memcheck, a memory error detector
+==744== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==744== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==744== Command: ./statimg test_imgs/clean.img
+==744== 
+SUPERBLOCK blocks=64 inodes=64 data_start=7 data_blocks=57
+ENTRY path=/a.txt inode=1 type=FILE size=120 links=2 blocks=[8]
+ENTRY path=/docs inode=2 type=DIR size=128 links=2 blocks=[9]
+ENTRY path=/docs/a_link.txt inode=1 type=FILE size=120 links=2 blocks=[8]
+ENTRY path=/docs/big.bin inode=3 type=FILE size=10240 links=1 blocks=[10,11,12,13,14,15,16,17,18,19,20] indirect=18
+STATUS clean
+==744== 
+==744== HEAP SUMMARY:
+==744==     in use at exit: 0 bytes in 0 blocks
+==744==   total heap usage: 3 allocs, 3 frees, 8,664 bytes allocated
+==744== 
+==744== All heap blocks were freed -- no leaks are possible
+==744== 
+==744== For lists of detected and suppressed errors, rerun with: -s
+==744== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
